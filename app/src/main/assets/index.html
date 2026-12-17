@@ -69,6 +69,41 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
 .seg{display:flex;background:rgba(120,120,128,.3);border-radius:10px;padding:2px}.seg button{padding:6px 14px;border-radius:8px;font-size:14px}.seg button.on{background:rgba(255,255,255,.22)}
 @media (orientation:landscape) and (max-height:520px){.sheet{left:auto;width:min(420px,46vw);bottom:12px;max-height:calc(100vh - 124px)}.dock{left:auto;width:min(420px,46vw);bottom:calc(12px + env(safe-area-inset-bottom))}.sheet{bottom:calc(88px + env(safe-area-inset-bottom))}.hero b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- v2: single-screen connect, tabs, controller ---- */
+#vc{overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 20px 18px}#vc.on{display:flex;flex-direction:column}
+#vc h1{font-size:30px;margin:14px 0 14px}#vc p{margin:0}
+.seg.big{margin-bottom:14px;padding:3px;border-radius:14px}.seg.big button{flex:1;padding:10px 0;font-weight:600}
+.opt{padding:16px;margin-bottom:10px}.oh{display:flex;gap:12px;align-items:center;margin-bottom:14px}.oh .ico{margin:0;width:42px;height:42px;flex:none}.oh h2{font-size:19px;margin:0}.oh p{font-size:13px;color:var(--mut);margin-top:2px}
+#vc .btn{height:44px}#err{min-height:0;margin:0 0 6px}#err:empty{display:none}.saved{margin-top:2px}.sv{padding:10px 14px}
+.tabs{position:absolute;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));height:62px;border-radius:31px;display:flex;padding:5px;gap:4px;z-index:6}
+.tabs button{flex:1;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);transition:background .3s var(--sp),color .3s}
+.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--fg);background:rgba(255,255,255,.13)}.tabs button.on svg{stroke:var(--acc)}
+.dock{bottom:calc(82px + env(safe-area-inset-bottom))}#stop{height:54px;font-size:17px;border-radius:27px}
+.sheet{bottom:calc(150px + env(safe-area-inset-bottom))}
+#vl[data-p=drive] .sheet,#vl[data-p=set] .sheet,#vl[data-p=drive] .hero,#vl[data-p=set] .hero,#vl[data-p=set] .dock{display:none}
+.pg{position:absolute;inset:0;display:none;z-index:2}#vl[data-p=drive] #pg_drive,#vl[data-p=set] #pg_set{display:block}
+#pg_set{overflow-y:auto;background:#000;padding:calc(max(10px,env(safe-area-inset-top)) + 76px) 18px 110px}#pg_set h2{margin-top:6px}
+#pg_set h2{font-size:28px}#pg_set h3{font-size:13px;color:var(--mut);font-weight:600;margin:22px 0 8px}
+.dpad{position:absolute;left:0;right:0;bottom:calc(146px + env(safe-area-inset-bottom));padding:0 18px;transition:opacity .4s}.dpad.off{opacity:.18;pointer-events:none}
+.dtools{display:flex;gap:10px;align-items:center;margin-bottom:14px}.dtools .seg{flex:none}
+.hold{flex:1;height:46px;border-radius:16px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);touch-action:none}.hold.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a0a02;border-color:transparent}
+.sticks{display:flex;justify-content:space-between;align-items:flex-end}
+.stick{position:relative;border-radius:60px;background:rgba(28,28,32,.5);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);touch-action:none}
+.stick.v{width:108px;height:188px}.stick.h{width:188px;height:108px}.stick.d{width:170px;height:170px;border-radius:50%}
+.stick:before{content:"";position:absolute;inset:50% 14px auto;height:1px;background:var(--line)}.stick.v:before{inset:14px auto 14px 50%;width:1px;height:auto}.stick.d:before{inset:50% 14px auto;height:1px}
+.knob{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--acc2) 38%,var(--acc));box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .25s var(--sp)}.stick.on .knob{transition:none}
+#dgate{position:absolute;left:18px;right:18px;top:34%;border-radius:26px;padding:22px;text-align:center;display:none;z-index:3}#dgate.on{display:block}#dgate b{display:block;font-size:21px;margin-bottom:6px}#dgate span{color:var(--mut);font-size:14.5px}
+.set .sr small{display:block;color:var(--mut);font-size:12px}
+@media (orientation:landscape) and (max-height:520px){
+  .tabs{left:auto;right:12px;width:min(330px,40vw);height:54px;bottom:calc(8px + env(safe-area-inset-bottom))}.tabs button span{display:none}
+  .dock{left:12px;right:auto;width:min(300px,38vw);bottom:calc(8px + env(safe-area-inset-bottom))}#stop{height:48px}
+  .sheet{left:auto;width:min(400px,46vw);bottom:calc(72px + env(safe-area-inset-bottom));height:calc(100vh - 150px)}
+  .dpad{bottom:calc(66px + env(safe-area-inset-bottom));padding:0 24px}.stick.v{width:96px;height:150px}.stick.h{width:170px;height:96px}.knob{width:64px;height:64px;margin:-32px}
+  .dtools{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(330px,36vw);margin:0;flex-wrap:wrap}.sticks{width:100%}
+  #pg_set{padding-bottom:80px}
+}
 </style>
 </head>
 <body>
@@ -77,36 +112,46 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
 <!-- connect -->
 <section class="view" id="vc">
   <span class="word">rudra</span>
-  <h1>Take Rudra<br>with you.</h1>
-  <p>Watch the robot, see what it sees and stop it from your phone.</p>
-  <div class="opt glass"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-    <h2>Laptop</h2><p style="color:var(--mut)">Connect to RUDRA DRISHTI on your laptop. Status, camera, thoughts and the stop button.</p>
+  <h1>Take Rudra with you.</h1>
+  <div class="seg big" id="ctab"><button class="on" data-t="l">Laptop</button><button data-t="r">Robot camera</button></div>
+  <div class="opt glass" id="cl">
+    <div class="oh"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><h2>Laptop</h2><p>RUDRA DRISHTI: status, camera, thoughts, stop and drive.</p></div></div>
     <div class="row"><button class="btn pri" id="scan">Scan the QR code</button><button class="btn" id="showl">Type the link</button></div>
-    <div id="fl" style="display:none;margin-top:14px"><input id="lh" placeholder="Paste the link, or type 192.168.1.20" autocapitalize="off" autocorrect="off"><input id="lk" placeholder="Pairing key (only if not in the link)" autocapitalize="off" autocorrect="off"><button class="btn pri" id="gol">Connect</button></div></div>
-  <div class="opt glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-    <h2>Robot camera</h2><p style="color:var(--mut)">Straight to the ESP32 camera on the robot's own WiFi. Video only.</p>
-    <input id="rh" placeholder="192.168.4.1" value="192.168.4.1" autocapitalize="off"><button class="btn" id="gor">Open camera</button></div>
+    <div id="fl" style="display:none;margin-top:12px"><input id="lh" placeholder="Paste the link, or type 192.168.1.20" autocapitalize="off" autocorrect="off"><input id="lk" placeholder="Pairing key (only if not in the link)" autocapitalize="off" autocorrect="off"><button class="btn pri" id="gol" style="width:100%">Connect</button></div></div>
+  <div class="opt glass" id="cr" style="display:none">
+    <div class="oh"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div><h2>Robot camera</h2><p>The ESP32 camera on the robot's own WiFi. Video only.</p></div></div>
+    <input id="rh" placeholder="192.168.4.1" value="192.168.4.1" autocapitalize="off"><button class="btn pri" id="gor" style="width:100%">Open camera</button></div>
   <div id="err"></div>
   <div class="saved glass" id="saved" style="display:none"></div>
 </section>
 
 <!-- live -->
-<section class="view" id="vl">
+<section class="view" id="vl" data-p="live">
   <div class="amb" id="amb"><div><span class="word">rudra</span><small id="ambt">Waiting for the camera</small></div></div>
   <img class="cam" id="cam" alt="">
   <div class="shade"></div>
   <div class="top glass"><span class="word">rudra</span><span class="sp"></span><span class="pill" id="pill"><i></i><span id="pt">Looking</span></span>
-    <button class="rb" id="bconn" aria-label="Connections"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12.5" r="1"/></svg></button>
-    <button class="rb" id="bset" aria-label="Customize"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+    <button class="rb" id="bconn" aria-label="Connections"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12.5" r="1"/></svg></button></div>
   <div class="hero"><b id="st">Connecting</b><span id="why"></span></div>
   <div id="ban" class="glass"></div>
   <div class="sheet glass" id="sheet"><div class="grab" id="grab"><i></i></div><div class="tiles" id="tiles"></div></div>
+  <div class="pg" id="pg_drive">
+    <div id="dgate" class="glass"><b></b><span></span></div>
+    <div class="dpad" id="dpad">
+      <div class="dtools"><div class="seg" id="gseg"><button data-g=".4">Slow</button><button data-g=".7">Normal</button><button data-g="1">Fast</button></div><button class="hold" id="hp">Water</button><button class="hold" id="hf">Fan</button></div>
+      <div class="sticks"><div class="stick v" id="sL"><i class="knob"></i></div><div class="stick h" id="sR"><i class="knob"></i></div></div>
+    </div>
+  </div>
+  <div class="pg" id="pg_set"><div id="set"></div></div>
   <div class="dock"><button id="stop">E-STOP</button></div>
+  <nav class="tabs glass" id="tabs">
+    <button data-p="live" class="on"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Live</span></button>
+    <button data-p="drive"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg><span>Drive</span></button>
+    <button data-p="set"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
+  </nav>
   <div id="veil"><div><span class="word">rudra</span><p id="vt">Out of reach</p><button class="btn" id="vb" style="margin-top:6px">Change connection</button></div></div>
 </section>
 
-<!-- customize -->
-<section id="cust"><div class="pane glass" id="pane"></div></section>
 
 <script>
 (function () {
@@ -115,7 +160,7 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
   var ld = function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   var sv = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   var ALL = [['fire', 'Fire belief'], ['mode', 'Mode'], ['danger', 'Danger'], ['battery', 'Battery'], ['water', 'Water'], ['link', 'Link'], ['fires', 'Fires out'], ['pos', 'Position'], ['think', 'Thoughts']];
-  var P = Object.assign({ tiles: ['fire', 'danger', 'battery', 'water', 'link', 'fires', 'think'], acc: 'ember', sound: false, vibe: true, notify: true, fit: 'cover' }, ld('rudra.prefs', {}));
+  var P = Object.assign({ tiles: ['fire', 'danger', 'battery', 'water', 'link', 'fires', 'think'], acc: 'ember', sound: false, vibe: true, notify: true, fit: 'cover', stick: 'two', invert: false, gain: 0.7 }, ld('rudra.prefs', {}));
   var conns = ld('rudra.conns', []), cur = null, ws, retry = 0, last = 0, S = {}, thoughts = [], lastAlert = '', actx, timer, camOn = false, closing = false;
   var embedded = location.protocol !== 'file:' && !(N);
   function applyPrefs() { document.documentElement.dataset.acc = P.acc === 'ember' ? '' : P.acc; $('vl').classList.toggle('fit-contain', P.fit === 'contain'); sv('rudra.prefs', P); }
@@ -133,7 +178,7 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
   function base(c) { return 'http://' + c.host + ':' + c.port; }
   function renderSaved() {
     var el = $('saved'); el.style.display = conns.length ? '' : 'none'; el.innerHTML = '';
-    conns.forEach(function (c) {
+    conns.slice(0, 3).forEach(function (c) {
       var d = document.createElement('div'); d.className = 'sv';
       d.innerHTML = '<i class="dot"></i><div><b>' + esc(c.type === 'laptop' ? 'Laptop' : 'Robot camera') + '</b><span>' + esc(c.host) + '</span></div><span class="go">Open</span>';
       d.onclick = function () { connect(c); }; el.appendChild(d);
@@ -147,6 +192,7 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
       fetch(base(c) + '/ping').then(function (r) { return r.json(); }).then(function (j) { done = true; clearTimeout(t); if (j.rudra) { saveConn(c); connect(c); } else $('err').textContent = 'That address is not a Rudra laptop.'; }).catch(function () { });
     } else { saveConn(c); connect(c); }
   }
+  Array.prototype.forEach.call($('ctab').children, function (b) { b.onclick = function () { Array.prototype.forEach.call($('ctab').children, function (x) { x.className = x === b ? 'on' : ''; }); $('cl').style.display = b.dataset.t === 'l' ? '' : 'none'; $('cr').style.display = b.dataset.t === 'r' ? '' : 'none'; $('err').textContent = ''; }; });
   $('showl').onclick = function () { $('fl').style.display = $('fl').style.display ? '' : 'none'; };
   $('gol').onclick = function () { var c = parse($('lh').value, $('lk').value); if (!c) { $('err').textContent = 'Type the laptop address.'; return; } begin(c); };
   $('gor').onclick = function () { var h = $('rh').value.trim(); if (!h) return; var url = /^https?:/.test(h) ? h : 'http://' + h + ':81/stream'; begin({ type: 'robotcam', host: h.replace(/^https?:\/\//, '').split(/[\/:]/)[0], port: 81, url: url }); };
@@ -156,7 +202,7 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
 
   /* ---------- live ---------- */
   function connect(c) {
-    closing = false; cur = c; sv('rudra.last', c.id); show('vl'); thoughts = []; S = {}; retry = 0; buildTiles(); setLink(false, 'Connecting', true);
+    closing = false; cur = c; sv('rudra.last', c.id); show('vl'); tab('live'); thoughts = []; S = {}; retry = 0; buildTiles(); setLink(false, 'Connecting', true);
     $('st').textContent = c.type === 'laptop' ? 'Connecting' : 'Robot camera'; $('why').textContent = '';
     if (N && N.keepAwake) N.keepAwake(true);
     if (c.type === 'laptop') openWs(); else { setLink(true, 'Camera'); camStart(c.url); $('sheet').style.display = 'none'; }
@@ -212,7 +258,7 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
     $('st').textContent = W[s.control] || s.control || 'Connected';
     $('why').textContent = s.why || (s.control === 'standby' ? 'Nothing moves. Safe.' : s.control === 'estop' ? 'Motors, pump and fan are off.' : (s.mode && s.mode !== 'autonomous' ? 'Mode: ' + s.mode : ''));
     var st = $('stop'); st.className = s.control === 'estop' ? 'done' : ''; st.textContent = s.control === 'estop' ? 'STOPPED' : 'E-STOP';
-    alerts(s, fp);
+    alerts(s, fp); gate();
   }
   function paintThoughts() { var f = $('feed'); if (!f) return; f.innerHTML = thoughts.length ? '' : '<div class="th" style="color:var(--mut)">Nothing yet.</div>'; thoughts.forEach(function (m) { var d = document.createElement('div'); d.className = 'th'; d.innerHTML = '<s>' + esc(m.tag || '') + '</s>' + esc(m.text || ''); f.appendChild(d); }); }
 
@@ -250,27 +296,104 @@ input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);bac
     window.addEventListener('resize', snap); setTimeout(snap, 50); setTimeout(snap, 600);
   })();
 
-  /* ---------- customize ---------- */
-  function sw(on, fn) { var s = document.createElement('div'); s.className = 'sw' + (on ? ' on' : ''); s.onclick = function () { fn(!on); }; return s; }
-  function renderCust() {
-    var p = $('pane'); p.innerHTML = '<div style="text-align:center;padding-top:6px"><i style="display:inline-block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)"></i></div><h2>Customize</h2>';
-    var add = function (h, el) { var t = document.createElement('h3'); t.textContent = h; p.appendChild(t); p.appendChild(el); };
-    var dots = document.createElement('div'); dots.className = 'set dots'; [['ember', '#ff6b2c'], ['ice', '#4aa8ff'], ['jade', '#1fcf8a'], ['violet', '#a56bff']].forEach(function (c) { var b = document.createElement('button'); b.style.background = c[1]; b.className = P.acc === c[0] ? 'on' : ''; b.onclick = function () { P.acc = c[0]; applyPrefs(); renderCust(); }; dots.appendChild(b); }); add('COLOR', dots);
-    var tl = document.createElement('div'); tl.className = 'set';
-    ALL.forEach(function (a) { var on = P.tiles.indexOf(a[0]) >= 0, r = document.createElement('div'); r.className = 'sr'; r.innerHTML = '<span>' + a[1] + '</span>';
-      if (on) { var mv = document.createElement('div'); mv.className = 'mv'; [['↑', -1], ['↓', 1]].forEach(function (m) { var b = document.createElement('button'); b.textContent = m[0]; b.onclick = function () { var i = P.tiles.indexOf(a[0]), j = i + m[1]; if (j < 0 || j >= P.tiles.length) return; P.tiles.splice(j, 0, P.tiles.splice(i, 1)[0]); applyPrefs(); buildTiles(); renderCust(); }; mv.appendChild(b); }); r.appendChild(mv); }
-      r.appendChild(sw(on, function (v) { if (v) P.tiles.push(a[0]); else P.tiles = P.tiles.filter(function (x) { return x !== a[0]; }); applyPrefs(); buildTiles(); renderCust(); })); tl.appendChild(r); }); add('TILES ON THE SHEET', tl);
-    var al = document.createElement('div'); al.className = 'set';
-    [['Alert sound', 'sound'], ['Vibrate on alerts', 'vibe'], ['Notifications', 'notify']].forEach(function (a) { var r = document.createElement('div'); r.className = 'sr'; r.innerHTML = '<span>' + a[0] + '</span>'; r.appendChild(sw(P[a[1]], function (v) { P[a[1]] = v; applyPrefs(); if (a[1] === 'notify' && v && window.Notification && Notification.permission === 'default') try { Notification.requestPermission(); } catch (e) {} if (a[1] === 'sound' && v) beep(660, .15); renderCust(); })); al.appendChild(r); }); add('ALERTS', al);
-    var cm = document.createElement('div'); cm.className = 'set'; var r = document.createElement('div'); r.className = 'sr'; r.innerHTML = '<span>Camera picture</span>'; var sg = document.createElement('div'); sg.className = 'seg';
-    [['cover', 'Fill'], ['contain', 'Fit']].forEach(function (o) { var b = document.createElement('button'); b.textContent = o[1]; b.className = P.fit === o[0] ? 'on' : ''; b.onclick = function () { P.fit = o[0]; applyPrefs(); renderCust(); }; sg.appendChild(b); }); r.appendChild(sg); cm.appendChild(r); add('CAMERA', cm);
-    var d = document.createElement('button'); d.className = 'btn pri'; d.style.cssText = 'width:100%;margin-top:22px'; d.textContent = 'Done'; d.onclick = function () { $('cust').classList.remove('on'); }; p.appendChild(d);
+  /* ---------- tabs ---------- */
+  function tab(n) {
+    $('vl').dataset.p = n;
+    Array.prototype.forEach.call($('tabs').children, function (b) { b.className = b.dataset.p === n ? 'on' : ''; });
+    if (n === 'set') renderSet();
+    driveLoop(); gate();
   }
-  $('bset').onclick = function () { renderCust(); $('cust').classList.add('on'); };
-  $('cust').onclick = function (e) { if (e.target === $('cust')) $('cust').classList.remove('on'); };
+  Array.prototype.forEach.call($('tabs').children, function (b) { b.onclick = function () { tab(b.dataset.p); buzz([8]); }; });
+
+  /* ---------- the controller ---------- */
+  var D = { v: 0, w: 0, pump: false, fan: false, timer: null, sent0: true };
+  function canDrive() { return !!(cur && cur.type === 'laptop' && S && S.drive && S.control === 'manual' && ws && ws.readyState === 1); }
+  function gate() {
+    var g = $('dgate'), pad = $('dpad'), msg = null;
+    if ($('vl').dataset.p !== 'drive') { g.className = 'glass'; return; }
+    if (!cur || cur.type !== 'laptop') msg = ['Driving needs the laptop', 'The robot camera link is video only. Connect to the laptop to drive.'];
+    else if (!S.type) msg = ['Connecting', 'Waiting for the laptop.'];
+    else if (!S.drive) msg = ['Driving from the phone is off', 'On the laptop open the RUDRA tab, find "Rudra in your pocket" and switch on "Allow driving from the phone".'];
+    else if (S.control === 'estop') msg = ['Emergency stop is latched', 'Reset it on the laptop or at the robot.'];
+    else if (S.control !== 'manual') msg = ['Put Rudra in Manual on the laptop', 'The phone can not arm the robot or switch modes. Arm it and choose Manual on the laptop, then drive from here.'];
+    g.className = 'glass' + (msg ? ' on' : ''); if (msg) { g.firstChild.textContent = msg[0]; g.lastChild.textContent = msg[1]; }
+    pad.className = 'dpad' + (msg ? ' off' : '');
+    if (msg) { D.v = D.w = 0; D.pump = D.fan = false; $('hp').className = 'hold'; $('hf').className = 'hold'; }
+  }
+  var dead = function (x) { var a = Math.abs(x); if (a < 0.1) return 0; a = (a - 0.1) / 0.9; return (x < 0 ? -1 : 1) * Math.pow(a, 1.4); };
+  function stick(el, axis) {
+    var kn = el.firstElementChild, pid = null;
+    function at(e) {
+      var b = el.getBoundingClientRect(), mx = (b.width - kn.offsetWidth) / 2, my = (b.height - kn.offsetHeight) / 2;
+      var nx = axis === 'v' ? 0 : Math.max(-1, Math.min(1, (e.clientX - (b.left + b.width / 2)) / mx)), ny = axis === 'h' ? 0 : Math.max(-1, Math.min(1, (e.clientY - (b.top + b.height / 2)) / my));
+      if (axis === 'd') { var m = Math.hypot(nx, ny); if (m > 1) { nx /= m; ny /= m; } }
+      kn.style.transform = 'translate(' + nx * mx + 'px,' + ny * my + 'px)';
+      var sw = P.invert ? -1 : 1;
+      if (axis === 'v') D.v = dead(-ny); else if (axis === 'h') D.w = dead(-nx) * sw; else { D.v = dead(-ny); D.w = dead(-nx) * sw; }
+    }
+    function end() { pid = null; el.classList.remove('on'); kn.style.transform = ''; if (axis !== 'h') D.v = 0; if (axis !== 'v') D.w = 0; }
+    el.addEventListener('pointerdown', function (e) { pid = e.pointerId; el.setPointerCapture(pid); el.classList.add('on'); buzz([12]); at(e); e.preventDefault(); });
+    el.addEventListener('pointermove', function (e) { if (e.pointerId === pid) at(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { el.addEventListener(t, function (e) { if (pid !== null && e.pointerId === pid) end(); }); });
+  }
+  function holdBtn(id, key) {
+    var b = $(id);
+    function set(v) { D[key] = v; b.className = 'hold' + (v ? ' on' : ''); if (v) buzz([10]); }
+    b.addEventListener('pointerdown', function (e) { b.setPointerCapture(e.pointerId); set(true); e.preventDefault(); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { b.addEventListener(t, function () { if (D[key]) set(false); }); });
+  }
+  function layoutSticks() {
+    var L = $('sL'), R = $('sR'); L.className = 'stick ' + (P.stick === 'one' ? 'd' : 'v'); R.style.display = P.stick === 'one' ? 'none' : '';
+    $('pg_drive').querySelector('.sticks').style.justifyContent = P.stick === 'one' ? 'center' : 'space-between'; D.v = D.w = 0;
+    Array.prototype.forEach.call($('gseg').children, function (b) { b.className = +b.dataset.g === P.gain ? 'on' : ''; });
+  }
+  stick($('sL'), 'v'); stick($('sR'), 'h'); holdBtn('hp', 'pump'); holdBtn('hf', 'fan');
+  function rebindLeft() { var old = $('sL'), c = old.cloneNode(true); old.parentNode.replaceChild(c, old); stick(c, P.stick === 'one' ? 'd' : 'v'); layoutSticks(); }
+  Array.prototype.forEach.call($('gseg').children, function (b) { b.onclick = function () { P.gain = +b.dataset.g; applyPrefs(); layoutSticks(); }; });
+  function driveLoop() {
+    var on = $('vl').dataset.p === 'drive' && !document.hidden;
+    if (on && !D.timer) D.timer = setInterval(function () {
+      if (canDrive()) { ws.send(JSON.stringify({ cmd: 'manual', v: D.v, w: D.w, pump: D.pump, fan: D.fan, gain: P.gain })); D.sent0 = false; }
+    }, 100);
+    if (!on && D.timer) { clearInterval(D.timer); D.timer = null; D.v = D.w = 0; D.pump = D.fan = false; if (!D.sent0 && ws && ws.readyState === 1) { ws.send(JSON.stringify({ cmd: 'manual', v: 0, w: 0, pump: false, fan: false, gain: P.gain })); D.sent0 = true; } }
+  }
+  document.addEventListener('visibilitychange', driveLoop);
+
+  /* ---------- settings ---------- */
+  function sw(on, fn) { var s = document.createElement('div'); s.className = 'sw' + (on ? ' on' : ''); s.onclick = function () { fn(!on); }; return s; }
+  function renderSet() {
+    var p = $('set'); p.innerHTML = '<h2>Settings</h2>';
+    var add = function (h, el) { var t = document.createElement('h3'); t.textContent = h; p.appendChild(t); p.appendChild(el); };
+    var row = function (label, ctl, sub) { var r = document.createElement('div'); r.className = 'sr'; r.innerHTML = '<span>' + label + (sub ? '<small>' + sub + '</small>' : '') + '</span>'; if (ctl) r.appendChild(ctl); return r; };
+    var box = function () { var d = document.createElement('div'); d.className = 'set'; return d; };
+    var segOf = function (opts, cur, fn) { var sg = document.createElement('div'); sg.className = 'seg'; opts.forEach(function (o) { var b = document.createElement('button'); b.textContent = o[1]; b.className = cur === o[0] ? 'on' : ''; b.onclick = function () { fn(o[0]); }; sg.appendChild(b); }); return sg; };
+    // connection
+    var cn = box(); var ct = cur ? (cur.type === 'laptop' ? 'Laptop at ' + cur.host : 'Robot camera at ' + cur.host) : 'Not connected';
+    cn.appendChild(row(ct, (function () { var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Change'; b.onclick = leave; return b; })(), S && S.drive ? 'Driving from the phone is allowed by the laptop' : ''));
+    add('CONNECTION', cn);
+    // controls
+    var cc = box();
+    cc.appendChild(row('Sticks', segOf([['two', 'Two sticks'], ['one', 'One stick']], P.stick, function (v) { P.stick = v; applyPrefs(); rebindLeft(); renderSet(); }), 'Two: left = speed, right = steer'));
+    cc.appendChild(row('Invert steering', sw(P.invert, function (v) { P.invert = v; applyPrefs(); renderSet(); })));
+    cc.appendChild(row('Top speed', segOf([[.4, 'Slow'], [.7, 'Normal'], [1, 'Fast']], P.gain, function (v) { P.gain = v; applyPrefs(); layoutSticks(); renderSet(); })));
+    add('CONTROLLER', cc);
+    // color
+    var dots = document.createElement('div'); dots.className = 'set dots'; [['ember', '#ff6b2c'], ['ice', '#4aa8ff'], ['jade', '#1fcf8a'], ['violet', '#a56bff']].forEach(function (c) { var b = document.createElement('button'); b.style.background = c[1]; b.className = P.acc === c[0] ? 'on' : ''; b.onclick = function () { P.acc = c[0]; applyPrefs(); renderSet(); }; dots.appendChild(b); }); add('COLOR', dots);
+    // tiles
+    var tl = box();
+    ALL.forEach(function (a) { var on = P.tiles.indexOf(a[0]) >= 0, r = row(a[1]);
+      if (on) { var mv = document.createElement('div'); mv.className = 'mv'; [['↑', -1], ['↓', 1]].forEach(function (m) { var b = document.createElement('button'); b.textContent = m[0]; b.onclick = function () { var i = P.tiles.indexOf(a[0]), j = i + m[1]; if (j < 0 || j >= P.tiles.length) return; P.tiles.splice(j, 0, P.tiles.splice(i, 1)[0]); applyPrefs(); buildTiles(); renderSet(); }; mv.appendChild(b); }); r.appendChild(mv); }
+      r.appendChild(sw(on, function (v) { if (v) P.tiles.push(a[0]); else P.tiles = P.tiles.filter(function (x) { return x !== a[0]; }); applyPrefs(); buildTiles(); renderSet(); })); tl.appendChild(r); }); add('TILES ON THE LIVE SHEET', tl);
+    // alerts
+    var al = box();
+    [['Alert sound', 'sound'], ['Vibrate on alerts', 'vibe'], ['Notifications', 'notify']].forEach(function (a) { al.appendChild(row(a[0], sw(P[a[1]], function (v) { P[a[1]] = v; applyPrefs(); if (a[1] === 'notify' && v && window.Notification && Notification.permission === 'default') try { Notification.requestPermission(); } catch (e) {} if (a[1] === 'sound' && v) beep(660, .15); renderSet(); }))); }); add('ALERTS', al);
+    // camera
+    var cm = box(); cm.appendChild(row('Camera picture', segOf([['cover', 'Fill'], ['contain', 'Fit']], P.fit, function (v) { P.fit = v; applyPrefs(); renderSet(); }))); add('CAMERA', cm);
+    var ab = box(); ab.appendChild(row('RUDRA Pocket 1.0', null, 'The phone can watch, press stop and, if you allow it on the laptop, drive in Manual. It can never arm the robot. The E-STOP on the robot is the real one.')); add('ABOUT', ab);
+  }
 
   /* ---------- start ---------- */
-  applyPrefs(); renderSaved();
+  applyPrefs(); renderSaved(); layoutSticks();
   var m = /[#&]k=([0-9a-f]+)/.exec(location.hash);
   if (embedded) {                                                // served by the laptop itself: it is the laptop
     var key = m ? m[1] : (ld('rudra.pocket.k', '') || '');

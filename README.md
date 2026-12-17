@@ -1,6 +1,6 @@
 # RUDRA Pocket for Android
 
-The phone app for RUDRA DRISHTI: scan the QR code on the laptop, watch the robot (camera, fire belief, battery, water, thoughts) and press E-STOP. Or open the ESP32 camera straight from the robot's own WiFi. It only looks and presses stop; the laptop enforces that.
+The phone app for RUDRA DRISHTI: scan the QR code on the laptop, watch the robot (camera, fire belief, battery, water, thoughts), press E-STOP and, if you switch it on at the laptop, drive with game-style sticks. Or open the ESP32 camera straight from the robot's own WiFi. The laptop decides what the phone may do: look and stop always, drive only when you allow it and Rudra is in Manual. It can never arm the robot.
 
 ## Get the APK (no Android Studio needed)
 1. Put this folder at the root of a GitHub repository (the `.github/workflows/build.yml` file must end up at the repository root).
